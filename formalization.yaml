@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Written on the Wall II, Conjecture 137"
+  description: >-
+    A complete, self-contained Lean 4 proof of Conjecture 137 from Ermelinda
+    DeLaViña's Written on the Wall II (Graffiti.pc): for every finite simple
+    connected graph G on n >= 2 vertices, 4 / p(G^c) <= path(G), where path(G)
+    is the order of a largest induced path of G and p(G^c) is the path covering
+    number of the complement graph G^c. Proved via a self-contained Lean 4
+    formalization of Seinsche's Theorem (1974): any finite nontrivial graph G
+    such that both G and G^c are connected contains an induced P_4.
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C38", "05C70"]
+
+sources:
+  - title: "A Lean 4 Proof of Written on the Wall II Conjecture 137 via Seinsche's Theorem"
+    authors:
+      - "Ryan Bethencourt"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Self-contained Lean 4 formalization and proof (see paper/conjecture137.tex).
+      Prior-art note: checked 2026-12-12 against google-deepmind/formal-conjectures
+      commit 9c07ad104a66d835e6318480010d5c17f940adec (marked category research open;
+      the WOWII register notes an unreviewed proof submitted 24 November 2026);
+      no prior Lean 4 formalization exists in formal-conjectures or Palomar.
+    license: "Apache-2.0"
+  - title: "On a property of the class of n-colorable graphs (Seinsche 1974)"
+    authors:
+      - "D. Seinsche"
+    type: "journal article"
+    relationship: "uses"
+    note: "Classic characterization of P_4-free graphs (J. Combin. Theory Ser. B 16, 1974, 191-193), reproved from scratch in WOWII137/Proof.lean."
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc (Conjecture 137)"
+    contributors:
+      - name: "Ermelinda DeLaViña"
+        role: "problem-proposer"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "web post"
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    relationship: "other"
+    note: "Problem statement source (Conjecture 137 of Graffiti.pc / Written on the Wall II)."
+  - title: "Formal Conjectures: WrittenOnTheWallII/GraphConjecture137.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/WrittenOnTheWallII/GraphConjecture137.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/WrittenOnTheWallII/GraphConjecture137.lean"
+    relationship: "other"
+    note: "Pinned upstream commit 9c07ad104a66d835e6318480010d5c17f940adec."
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/WrittenOnTheWallII/GraphConjecture137.lean"
+    relationship: "builds-on"
+    note: "Proves WrittenOnTheWallII.GraphConjecture137.conjecture137 at pinned commit 9c07ad104a66d835e6318480010d5c17f940adec."
+
+status:
+  scope: >-
+    Proves the full, unrestricted statement of Written on the Wall II Conjecture
+    137 for every finite simple connected graph G on n >= 2 vertices, with zero
+    sorry, zero native_decide, and standard axioms [propext, Classical.choice,
+    Quot.sound] only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Antigravity agent)"]
+      framework: "Open Recursion Lean (Gen 7/8) + Lean 4"
+      tool_setup: >-
+        Human-directed Open RSI + Lean 4.35.0-rc2 workflow running locally on
+        Apple Silicon (M5 Max), verified locally across six independent kernels
+        via lake comparator --paranoid.
+      cost:
+        wall_time: "~10 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple M5 Max MacBook, 48 GB unified memory)"
+  spend_usd: "not tracked"
+  notes: "Self-contained formalization of Seinsche's Theorem and Conjecture 137."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ryan Bethencourt"
+  notes: >-
+    Definitions audited word-for-word against google-deepmind/formal-conjectures
+    commit 9c07ad104a66d835e6318480010d5c17f940adec (VertexDistance.lean,
+    PathCover.lean). Standard axioms only.
+
+alignment:
+  namespace: "WOWII137"
+  statements:
+    - source: "Written on the Wall II, Conjecture 137"
+      lean: "WOWII137.conjecture137"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to WrittenOnTheWallII.GraphConjecture137.conjecture137."
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  Ermelinda DeLaViña, and the Open Recursion / Open RSI open-source ecosystem.
